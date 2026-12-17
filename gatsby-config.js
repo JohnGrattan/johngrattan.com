@@ -31,7 +31,7 @@ module.exports = {
     {
       resolve: 'gatsby-plugin-sitemap',
       options: {
-        exclude: ['/agency-gbp-hub/'],
+        exclude: ['/agency-gbp-hub/', '/thanks/'],
       },
     },
     'gatsby-plugin-robots-txt',
