@@ -10,3 +10,11 @@
 
 [[plugins]]
   package = "netlify-plugin-gatsby-cache"
+
+# One-hop host redirect: http://www went http->https on www, then www->apex (2 hops).
+# force = true makes the rule apply even though a page exists at the path.
+[[redirects]]
+  from = "http://www.johngrattan.com/*"
+  to = "https://johngrattan.com/:splat"
+  status = 301
+  force = true
