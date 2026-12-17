@@ -9,6 +9,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Helmet from 'react-helmet';
 import { useStaticQuery, graphql } from 'gatsby';
+import ogHeadshot from '../images/john-grattan-circle-headshot-green.png';
+
+// Absolute URL of the existing headshot file (webpack-hashed path on the live host).
+const ogImage = `https://johngrattan.com${ogHeadshot}`;
 
 function SEO({ description, lang, meta, title, canonicalLink }) {
   const { site } = useStaticQuery(
@@ -74,11 +78,14 @@ function SEO({ description, lang, meta, title, canonicalLink }) {
       <meta property="og:title" content={title} />
       <meta property="og:description" content={metaDescription} />
       <meta property="og:type" content="website" />
+      {canonicalLink ? <meta property="og:url" content={canonicalLink} /> : null}
+      <meta property="og:image" content={ogImage} />
       {/* Twitter Card tags */}
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:creator" content={site.siteMetadata.author} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={metaDescription} />
+      <meta name="twitter:image" content={ogImage} />
       <script type="application/ld+json">{structuredDataLocalBusiness}</script>
       <script
         async
